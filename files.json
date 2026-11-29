@@ -10,6 +10,17 @@
         "welcome",
         "guide"
       ]
+    },
+    {
+      "name": "SCENE EINTHUSAN 480P",
+      "description": "SCENE LINK",
+      "category": "Resources",
+      "type": "file",
+      "size": "0.00 MB",
+      "url": "https://gokzdev.github.io/gokz-base/files/1795962962101-203bdfee-SCENE_LINK.txt",
+      "tags": [
+        "Resources"
+      ]
     }
   ]
 }
