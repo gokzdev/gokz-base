@@ -71,3 +71,4 @@ Delete its entry from `files.json`. To remove the actual stored file too, open i
 - `app.js` — search, category filter and file rendering
 - `files.json` — public file catalog
 - `files/` — place PDFs and other small files here
+GOKZ~BASE deployment check
