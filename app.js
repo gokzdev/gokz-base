@@ -169,6 +169,11 @@ uploadForm.addEventListener("submit", async event => {
   uploadMessage.textContent = "";
   uploadMessage.style.color = "";
 
+  if (!name || !category || !password) {
+    uploadMessage.textContent = "Please complete all required fields.";
+    return;
+  }
+
   if (!file) {
     uploadMessage.textContent = "Please select a file.";
     return;
@@ -224,11 +229,20 @@ uploadForm.addEventListener("submit", async event => {
     try {
       result = await response.json();
     } catch {
-      throw new Error("Server returned an invalid response.");
+      throw new Error(
+        `Server returned an invalid response. HTTP ${response.status}`
+      );
     }
 
     if (!response.ok) {
-      throw new Error(result.error || "Upload failed.");
+      const errorMessage = result.error || "Upload failed.";
+      const errorDetails = result.details
+        ? ` | Details: ${result.details}`
+        : "";
+
+      throw new Error(
+        `${errorMessage}${errorDetails} (HTTP ${response.status})`
+      );
     }
 
     uploadMessage.textContent =
