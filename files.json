@@ -32,6 +32,17 @@
       "tags": [
         "Other"
       ]
+    },
+    {
+      "name": "Summa",
+      "description": "Onnu illa",
+      "category": "Notes",
+      "type": "pdf",
+      "size": "0.63 MB",
+      "url": "https://gokzdev.github.io/gokz-base/files/1795964388663-16b917aa-AI_for_earth_observation.pdf",
+      "tags": [
+        "Notes"
+      ]
     }
   ]
 }
