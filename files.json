@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "name": "Welcome to GOKZ SERVER",
+      "description": "Your public library is ready. Add your first PDF or useful link by following the README.",
+      "category": "General",
+      "type": "link",
+      "url": "https://github.com/",
+      "tags": [
+        "welcome",
+        "guide"
+      ]
+    }
+  ]
+}
