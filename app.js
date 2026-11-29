@@ -111,15 +111,16 @@ async function loadLibrary() {
   }
 }
 
-// Upload modal controls
+// UPLOAD MODAL CONTROLS
 function openUploadModal() {
-  uploadModal.classList.remove("hidden");
+  uploadModal.classList.add("active");
   uploadMessage.textContent = "";
+  uploadMessage.style.color = "";
 }
 
 function closeUploadModal() {
   if (submitUpload.disabled) return;
-  uploadModal.classList.add("hidden");
+  uploadModal.classList.remove("active");
 }
 
 document.getElementById("open-upload")
@@ -131,7 +132,7 @@ document.getElementById("close-upload")
 document.getElementById("cancel-upload")
   .addEventListener("click", closeUploadModal);
 
-// Convert selected file to Base64 in the browser
+// CONVERT FILE TO BASE64
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -153,7 +154,7 @@ function fileToBase64(file) {
   });
 }
 
-// Upload form
+// UPLOAD FORM
 uploadForm.addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -166,6 +167,7 @@ uploadForm.addEventListener("submit", async event => {
   const file = fileInput.files[0];
 
   uploadMessage.textContent = "";
+  uploadMessage.style.color = "";
 
   if (!file) {
     uploadMessage.textContent = "Please select a file.";
@@ -198,7 +200,7 @@ uploadForm.addEventListener("submit", async event => {
     const fileData = await fileToBase64(file);
 
     uploadMessage.textContent =
-      "Sending file to GOKZ SERVER... Please don't close this page.";
+      "Sending file to GOKZ SERVER... Please wait.";
 
     const response = await fetch(`${WORKER_URL}/upload`, {
       method: "POST",
@@ -218,6 +220,7 @@ uploadForm.addEventListener("submit", async event => {
     });
 
     let result;
+
     try {
       result = await response.json();
     } catch {
@@ -238,7 +241,7 @@ uploadForm.addEventListener("submit", async event => {
     await loadLibrary();
 
     setTimeout(() => {
-      uploadModal.classList.add("hidden");
+      uploadModal.classList.remove("active");
       uploadMessage.textContent = "";
       uploadMessage.style.color = "";
     }, 1800);
