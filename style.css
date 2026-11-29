@@ -1,9 +1,17 @@
-@font-face{
-  font-family:"Dune Rise";
-  src:url("Dune_Rise.ttf") format("truetype");
-  font-weight:100 900;
-  font-style:normal;
-  font-display:swap;
+@font-face {
+  font-family: "Dune Rise";
+  src: url("Dune_Rise.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fundamental Brigade";
+  src: url("Fundamental Brigade Schwer.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 :root{
   color-scheme:dark;
