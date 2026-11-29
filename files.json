@@ -21,6 +21,17 @@
       "tags": [
         "Resources"
       ]
+    },
+    {
+      "name": "Rajini meme",
+      "description": "Aala vidra saamy meme",
+      "category": "Other",
+      "type": "file",
+      "size": "0.04 MB",
+      "url": "https://gokzdev.github.io/gokz-base/files/1795963769245-64411d86-228ebc78f86e33d44e9e2f447fdc8a3f.jpg",
+      "tags": [
+        "Other"
+      ]
     }
   ]
 }
