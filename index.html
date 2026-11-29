@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -19,7 +20,7 @@
       <span class="brand-title">GOKZ SERVER</span>
       <span class="brand-subtitle">A PRIVATE ARCHIVE IN AN OPEN UNIVERSE</span>
     </a>
-    <a class="github-link" href="https://github.com/" target="_blank" rel="noopener">GITHUB <span>↗</span></a>
+    <a class="github-link" href="https://github.com/gokzdev/gokz-base" target="_blank" rel="noopener">GITHUB <span>↗</span></a>
   </header>
 
   <main class="shell">
@@ -27,6 +28,7 @@
       <div class="eyebrow"><span class="signal"></span> ARCHIVE ACCESS / ONLINE</div>
       <h1>THE GOKZ<br><span>ARCHIVE</span></h1>
       <p class="intro">Knowledge survives. Discover the files, documents and links collected here.</p>
+
       <div class="hero-emblem" aria-hidden="true">
         <svg viewBox="0 0 260 220" role="presentation">
           <path class="hex outer" d="M130 8 226 63 226 157 130 212 34 157 34 63Z"/>
@@ -35,35 +37,144 @@
           <path class="hex core" d="M130 87 153 100 153 120 130 133 107 120 107 100Z"/>
           <path class="cross" d="M130 0V48M130 172V220M26 55 68 79M192 141 234 165M26 165 68 141M192 79 234 55"/>
           <path class="glyph" d="M130 96 143 103 130 110 117 103Z M130 110V126"/>
-          <circle class="node" cx="130" cy="8" r="3"/><circle class="node" cx="34" cy="63" r="3"/><circle class="node" cx="226" cy="63" r="3"/>
+          <circle class="node" cx="130" cy="8" r="3"/>
+          <circle class="node" cx="34" cy="63" r="3"/>
+          <circle class="node" cx="226" cy="63" r="3"/>
         </svg>
         <span class="emblem-caption">G • 01</span>
       </div>
+
       <div class="loading-line"><span></span></div>
-      <div class="hero-meta"><span id="file-count">LOADING ARCHIVE…</span><span class="meta-separator">◆</span><span>EST. BY GOKZ</span></div>
+      <div class="hero-meta">
+        <span id="file-count">LOADING ARCHIVE…</span>
+        <span class="meta-separator">◆</span>
+        <span>EST. BY GOKZ</span>
+      </div>
     </section>
 
     <section class="library-panel">
       <div class="panel-heading">
-        <div><div class="eyebrow">ARCHIVE INDEX / 001</div><h2>THE COLLECTION</h2></div>
+        <div>
+          <div class="eyebrow">ARCHIVE INDEX / 001</div>
+          <h2>THE COLLECTION</h2>
+        </div>
         <div class="live-label"><span class="signal"></span> CATALOG ACTIVE</div>
       </div>
+
       <div class="toolbar">
-        <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="SEARCH THE ARCHIVE…" autocomplete="off"></label>
-        <select id="category" aria-label="Filter by category"><option value="all">ALL CATEGORIES</option></select>
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="search" type="search" placeholder="SEARCH THE ARCHIVE…" autocomplete="off">
+        </label>
+        <select id="category" aria-label="Filter by category">
+          <option value="all">ALL CATEGORIES</option>
+        </select>
       </div>
+
       <div id="status" class="status" role="status">LOADING CATALOG…</div>
       <div id="file-grid" class="file-grid"></div>
-      <div id="empty" class="empty hidden"><div class="empty-icon">◇</div><h3>NO MATCHING RECORDS</h3><p>Adjust your search parameters and try again.</p></div>
+
+      <div id="empty" class="empty hidden">
+        <div class="empty-icon">◇</div>
+        <h3>NO MATCHING RECORDS</h3>
+        <p>Adjust your search parameters and try again.</p>
+      </div>
     </section>
 
     <section class="howto">
-      <div class="howto-icon">＋</div>
-      <div><h3>ADD TO THE ARCHIVE</h3><p>Repository owner and collaborators with write access can add files. Upload them to <code>files/</code> in GitHub, then add an entry to <code>files.json</code>.</p></div>
+      <button
+        type="button"
+        class="howto-icon"
+        id="open-upload"
+        aria-label="Open upload form"
+        title="Add a file"
+      >＋</button>
+
+      <div>
+        <h3>ADD TO THE ARCHIVE</h3>
+        <p>Have something worth preserving? Use the upload portal to contribute to the GOKZ archive.</p>
+      </div>
     </section>
   </main>
 
-  <footer><span>© <span id="year"></span> GOKZ SERVER</span><span>THE ARCHIVE ENDURES <b>◆</b></span></footer>
+  <!-- UPLOAD MODAL -->
+  <div class="modal-overlay hidden" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-title">
+    <div class="upload-modal">
+      <button
+        type="button"
+        class="upload-close"
+        id="close-upload"
+        aria-label="Close upload window"
+      >×</button>
+
+      <div class="eyebrow">ARCHIVE CONTRIBUTION / 002</div>
+      <h2 id="upload-title">ADD TO THE ARCHIVE</h2>
+      <p>Submit a file to the GOKZ collection.</p>
+
+      <form id="upload-form" class="upload-form">
+        <label for="upload-name">FILE TITLE</label>
+        <input
+          type="text"
+          id="upload-name"
+          name="name"
+          placeholder="Enter file title"
+          maxlength="80"
+          required
+        >
+
+        <label for="upload-description">DESCRIPTION</label>
+        <textarea
+          id="upload-description"
+          name="description"
+          placeholder="What is this file about?"
+          maxlength="250"
+          rows="3"
+        ></textarea>
+
+        <label for="upload-category">CATEGORY</label>
+        <select id="upload-category" name="category" required>
+          <option value="">SELECT CATEGORY</option>
+          <option value="Notes">NOTES</option>
+          <option value="Documents">DOCUMENTS</option>
+          <option value="Resources">RESOURCES</option>
+          <option value="Projects">PROJECTS</option>
+          <option value="Other">OTHER</option>
+        </select>
+
+        <label for="upload-file">SELECT FILE</label>
+        <input
+          type="file"
+          id="upload-file"
+          name="file"
+          accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.zip,.png,.jpg,.jpeg"
+          required
+        >
+
+        <label for="upload-password">ARCHIVE ACCESS KEY</label>
+        <input
+          type="password"
+          id="upload-password"
+          name="password"
+          placeholder="Enter your private access key"
+          autocomplete="current-password"
+          required
+        >
+
+        <div class="upload-actions">
+          <button type="button" class="cancel-button" id="cancel-upload">CANCEL</button>
+          <button type="submit" class="upload-button" id="submit-upload">UPLOAD FILE ↗</button>
+        </div>
+
+        <p id="upload-message" class="upload-message" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <span>© <span id="year"></span> GOKZ SERVER</span>
+    <span>THE ARCHIVE ENDURES <b>◆</b></span>
+  </footer>
+
   <script src="app.js"></script>
 </body>
 </html>
