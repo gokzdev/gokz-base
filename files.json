@@ -65,6 +65,17 @@
       "tags": [
         "Documents"
       ]
+    },
+    {
+      "name": "PLD manual code",
+      "description": "pat",
+      "category": "Documents",
+      "type": "pdf",
+      "size": "0.83 MB",
+      "url": "https://gokzdev.github.io/gokz-base/files/1796011126690-08bacb58-2302AS551_PROGRAMMING_WITH_LARGE_DATA_SETS_LAB_MANUAL_1-8_EX_2_2_.pdf",
+      "tags": [
+        "Documents"
+      ]
     }
   ]
 }
