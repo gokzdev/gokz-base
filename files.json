@@ -153,6 +153,17 @@
       "tags": [
         "Notes"
       ]
+    },
+    {
+      "name": "Gen ai 15m",
+      "description": "15m",
+      "category": "Notes",
+      "type": "pdf",
+      "size": "0.63 MB",
+      "url": "https://gokzdev.github.io/gokz-base/files/1796261435392-6c4e9273-15_m_module_5.pdf",
+      "tags": [
+        "Notes"
+      ]
     }
   ]
 }
