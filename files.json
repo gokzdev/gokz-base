@@ -164,6 +164,17 @@
       "tags": [
         "Notes"
       ]
+    },
+    {
+      "name": "Gen ai 5m",
+      "description": "5m",
+      "category": "Notes",
+      "type": "pdf",
+      "size": "0.58 MB",
+      "url": "https://gokzdev.github.io/gokz-base/files/1796261487613-822c3087-5_m_module_5.pdf",
+      "tags": [
+        "Notes"
+      ]
     }
   ]
 }
