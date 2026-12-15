@@ -197,6 +197,17 @@
       "tags": [
         "Resources"
       ]
+    },
+    {
+      "name": "dlt sem materials",
+      "description": "DLT SEM",
+      "category": "Notes",
+      "type": "pdf",
+      "size": "3.96 MB",
+      "url": "https://gokzdev.github.io/gokz-base/files/1797352068395-77909aab-DLT_QB_ANSWER.pdf",
+      "tags": [
+        "Notes"
+      ]
     }
   ]
 }
