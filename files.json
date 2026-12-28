@@ -208,6 +208,17 @@
       "tags": [
         "Notes"
       ]
+    },
+    {
+      "name": "mini proj",
+      "description": "mini",
+      "category": "Documents",
+      "type": "file",
+      "size": "0.69 MB",
+      "url": "https://gokzdev.github.io/gokz-base/files/1798423855174-78a19949-Concept_Drift_Detection_Mini_Project_I_Report_Template_Format.docx",
+      "tags": [
+        "Documents"
+      ]
     }
   ]
 }
