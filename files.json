@@ -219,6 +219,17 @@
       "tags": [
         "Documents"
       ]
+    },
+    {
+      "name": "DLT SEM PR",
+      "description": "DLTTT",
+      "category": "Notes",
+      "type": "pdf",
+      "size": "0.54 MB",
+      "url": "https://gokzdev.github.io/gokz-base/files/1798423906650-62bf9488-DeepLearningandNeuralNetworkSolutions.pdf",
+      "tags": [
+        "Notes"
+      ]
     }
   ]
 }
