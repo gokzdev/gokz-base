@@ -241,6 +241,17 @@
       "tags": [
         "Documents"
       ]
+    },
+    {
+      "name": "mini project print",
+      "description": "for print binding",
+      "category": "Resources",
+      "type": "pdf",
+      "size": "0.56 MB",
+      "url": "https://gokzdev.github.io/gokz-base/files/1798530254081-a69b7b05-updated_report_gokul_and_farith.pdf",
+      "tags": [
+        "Resources"
+      ]
     }
   ]
 }
